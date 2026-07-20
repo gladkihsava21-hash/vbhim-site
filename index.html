@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бытовая химия оптом от завода — ВБХ, Волжский | Опт и СТМ</title>
+  <meta name="description" content="160+ SKU бытовой химии от производителя: порошки, гели, кондиционеры, мыло. Опт и выпуск под вашей маркой (СТМ). Отгрузка за 1 час, доставка по РФ до 5 дней.">
+  <meta name="theme-color" content="#04101F">
+
+  <!-- Open Graph. TODO: заменить og:image и добавить og:url на абсолютные URL после привязки домена -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ВБХ — Волгоградская бытовая химия">
+  <meta property="og:title" content="Бытовая химия оптом от завода — ВБХ, Волжский | Опт и СТМ">
+  <meta property="og:description" content="160+ SKU бытовой химии от производителя: порошки, гели, кондиционеры, мыло. Опт и выпуск под вашей маркой (СТМ). Отгрузка за 1 час, доставка по РФ до 5 дней.">
+  <meta property="og:image" content="assets/img/opt/69dd7a9f4c660910799092.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='6' width='9' height='9' rx='2' fill='%232FD9CE'/%3E%3Crect x='11.5' y='3' width='9' height='12' rx='2' fill='%232FD9CE'/%3E%3Crect x='22' y='6' width='9' height='9' rx='2' fill='%232FD9CE'/%3E%3Crect x='1' y='19' width='30' height='4' rx='2' fill='%23C9F53C'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    /* Флаг входной хореографии hero: ставится до первой отрисовки, чтобы
+       начальные состояния (CSS под html.js-anim) применились без вспышки.
+       При prefers-reduced-motion класс не ставится вовсе.
+       Страховка: через 3s класс снимается — контент не может «застрять» скрытым,
+       даже если main.js не загрузился. */
+    (function () { try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var d = document.documentElement;
+      d.classList.add('js-anim');
+      setTimeout(function () { d.classList.remove('js-anim'); }, 3000);
+    } catch (e) {} })();
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Логотип ВБХ: пересборка исторического знака (три квадрата В/Б/Х) в SVG, цвета через currentColor -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="logo-vbh" viewBox="0 0 158 54">
+      <g class="logo-squares">
+        <rect x="31" y="8"  width="28" height="28" rx="4" fill="currentColor"/>
+        <rect x="63" y="2"  width="28" height="34" rx="4" fill="currentColor"/>
+        <rect x="95" y="8"  width="28" height="28" rx="4" fill="currentColor"/>
+        <text x="45"  y="30" class="logo-letter" text-anchor="middle">В</text>
+        <text x="77"  y="30" class="logo-letter" text-anchor="middle">Б</text>
+        <text x="109" y="30" class="logo-letter" text-anchor="middle">Х</text>
+      </g>
+      <text x="79" y="50" class="logo-sub" text-anchor="middle">ВОЛГОГРАДБЫТХИМ</text>
+    </symbol>
+  </svg>
+
+  <!-- «Линия розлива»: вертикальный прогресс скролла, desktop ≥1280px -->
+  <div class="fill-line" aria-hidden="true"><div class="fill-line__progress" id="fillLineProgress"></div><i class="fill-line__node" id="fillLineNode"></i></div>
+
+  <header class="header" id="siteHeader">
+    <div class="header__inner container-wide">
+      <a class="logo" href="#hero" aria-label="ВБХ — Волгоградская бытовая химия. К началу страницы">
+        <svg class="logo__svg" width="117" height="40" aria-hidden="true"><use href="#logo-vbh"/></svg>
+      </a>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a class="nav__link" href="#produkciya">Продукция</a>
+        <a class="nav__link" href="#brendy">Бренды</a>
+        <a class="nav__link" href="#proizvodstvo">Производство</a>
+        <a class="nav__link" href="#stm">СТМ</a>
+        <a class="nav__link" href="#dostavka">Доставка</a>
+        <a class="nav__link" href="#otzyvy">Отзывы</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+      </nav>
+      <div class="header__side">
+        <a class="header__phone" href="tel:+78443310204" title="Звонок бесплатный"><span class="nowrap">+7 (8443) 31-02-04</span><span class="sr-only">, звонок бесплатный</span></a>
+        <a class="btn btn--primary btn--sm header__cta" href="#zayavka">Рассчитать поставку</a>
+        <button class="burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Полноэкранное мобильное меню -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+      <a class="mobile-menu__link" href="#produkciya">Продукция</a>
+      <a class="mobile-menu__link" href="#brendy">Бренды</a>
+      <a class="mobile-menu__link" href="#proizvodstvo">Производство</a>
+      <a class="mobile-menu__link" href="#stm">СТМ</a>
+      <a class="mobile-menu__link" href="#dostavka">Доставка</a>
+      <a class="mobile-menu__link" href="#otzyvy">Отзывы</a>
+      <a class="mobile-menu__link" href="#faq">FAQ</a>
+    </nav>
+    <div class="mobile-menu__bottom">
+      <a class="mobile-menu__phone" href="tel:+78443310204">+7 (8443) 31-02-04<small>Звонок бесплатный</small></a>
+      <a class="btn btn--primary mobile-menu__cta" href="#zayavka">Рассчитать поставку</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ 2. HERO (тёмный) ============ -->
+    <section class="hero zone-dark" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__static-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="hero__inner container-wide">
+        <div class="hero__content">
+          <p class="overline hero__eyebrow">Завод бытовой химии · Волжский · с&nbsp;1999 года</p>
+          <h1 class="hero__title"><span class="hero__line"><span class="hero__line-inner"><span class="grad-text">Чистота</span></span></span><span class="hero__line"><span class="hero__line-inner">в&nbsp;промышленных</span></span><span class="hero__line"><span class="hero__line-inner">масштабах</span></span></h1>
+          <div class="hero__lead">
+            <p>Выпускаем 160+&nbsp;SKU бытовой химии&nbsp;— под своими брендами и&nbsp;под вашей маркой (СТМ).</p>
+            <p>Отгрузка со склада за&nbsp;1&nbsp;час, своя доставка в&nbsp;любой город России&nbsp;— до&nbsp;5&nbsp;дней.</p>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#zayavka">Рассчитать оптовую поставку</a>
+            <a class="btn btn--ghost" href="#produkciya">Каталог продукции</a>
+          </div>
+          <ul class="hero__badges" role="list">
+            <li class="chip"><svg class="icon icon--lime" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="none"/></svg>5,0&nbsp;— рейтинг на Яндексе</li>
+            <li class="chip">27&nbsp;лет на рынке</li>
+            <li class="chip">Поставляем в «Магнит» и «Ленту»</li>
+          </ul>
+        </div>
+
+        <div class="hero__product" aria-hidden="false">
+          <div class="hero__product-glow" aria-hidden="true"></div>
+          <img class="hero__product-img" src="assets/img/hero-canister.webp"
+               alt="Канистра кондиционера для белья ASTEL «Магия моря», 5 л"
+               width="897" height="1004" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+
+      <!-- Marquee брендов -->
+      <div class="marquee" aria-label="Бренды завода">
+        <div class="marquee__track" id="marqueeTrack">
+          <ul class="marquee__list" role="list">
+            <li>ASTEL<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>MOYET<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>BIOX<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>BRAVO<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>Лотос Волга<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>Спелёнок<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>Вихрь<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>OKS<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>Волгон<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+            <li>Южная пальмира<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ЦИФРЫ (тёмная) ============ -->
+    <section class="metrics-section zone-dark" id="cifry" aria-labelledby="metricsTitle">
+      <div class="container">
+        <p class="overline overline--dark">ВБХ в цифрах</p>
+        <h2 class="metrics-section__title" id="metricsTitle">Завод в цифрах</h2>
+        <dl class="metrics" id="metricsGrid">
+          <div class="metric">
+            <dt class="metric__label">на рынке&nbsp;— работаем с&nbsp;1999 года</dt>
+            <dd class="metric__value"><span class="metric__num" data-counter="27">27</span><span class="metric__unit">лет</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">продукции выпущено за&nbsp;всё время</dt>
+            <dd class="metric__value"><span class="metric__num" data-counter="500000">500&#8239;000</span><span class="metric__unit">т</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">SKU: стирка, уборка, посуда</dt>
+            <dd class="metric__value"><span class="metric__num" data-counter="160" data-suffix="+">160+</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">сходит с&nbsp;линий сейчас. Запас мощности&nbsp;— до&nbsp;240</dt>
+            <dd class="metric__value"><span class="metric__num" data-counter="60">60</span><span class="metric__unit">т/день</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">производство, склады, лаборатория</dt>
+            <dd class="metric__value"><span class="metric__num" data-counter="25500">25&#8239;500</span><span class="metric__unit">м²</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">максимум до&nbsp;двери в&nbsp;любом городе России</dt>
+            <dd class="metric__value"><span class="metric__num" data-counter="5">5</span><span class="metric__unit">дней</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ СВЕТЛАЯ ОБОЛОЧКА (наезжает на тёмное) ============ -->
+    <div class="light-shell">
+
+      <!-- ============ 4. КАТЕГОРИИ ПРОДУКЦИИ ============ -->
+      <section class="section zone-light" id="produkciya" aria-labelledby="catTitle">
+        <img class="bubbles-tex bubbles-tex--right" src="assets/img/opt/tpl25_2177.webp" alt="" width="1587" height="1562" loading="lazy" decoding="async" aria-hidden="true">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="overline">Продукция</p>
+              <h2 class="section-title" id="catTitle" data-reveal>Что мы производим</h2>
+            </div>
+            <p class="section-lead" data-reveal>160+&nbsp;SKU в&nbsp;четырёх направлениях. Всё делаем сами&nbsp;— от&nbsp;рецептуры до&nbsp;фасовки.</p>
+          </div>
+
+          <div class="cat-grid" data-reveal-group="cards">
+            <a class="cat-card" href="#zayavka" aria-label="Жидкие средства для стирки, 14 SKU — рассчитать поставку">
+              <span class="cat-card__sku" aria-hidden="true">14</span>
+              <h3 class="cat-card__name">Жидкие средства для&nbsp;стирки</h3>
+              <p class="cat-card__chip">гели · кондиционеры</p>
+              <p class="cat-card__desc">Гели и кондиционеры для белья&nbsp;— от&nbsp;премиальной «Магии» ASTEL до&nbsp;базовых MOYET.</p>
+              <img class="cat-card__img" src="assets/img/hero-canister.webp" alt="Кондиционер для белья ASTEL «Магия моря», канистра 5 л" width="897" height="1004" loading="lazy" decoding="async">
+            </a>
+            <a class="cat-card" href="#zayavka" aria-label="Стиральные порошки, 24 SKU — рассчитать поставку">
+              <span class="cat-card__sku" aria-hidden="true">24</span>
+              <h3 class="cat-card__name">Стиральные порошки</h3>
+              <p class="cat-card__chip">автомат · концентрат · детский</p>
+              <p class="cat-card__desc">Автомат, концентраты и детская линия: Лотос Волга, BIOX, Спелёнок.</p>
+              <img class="cat-card__img" src="assets/img/opt/poroshok1.png" alt="Стиральный порошок производства ВБХ" width="1200" height="1183" loading="lazy" decoding="async">
+            </a>
+            <a class="cat-card" href="#zayavka" aria-label="Чистящие средства, 4 SKU — рассчитать поставку">
+              <span class="cat-card__sku" aria-hidden="true">4</span>
+              <h3 class="cat-card__name">Чистящие средства</h3>
+              <p class="cat-card__chip">пасты · сода · пятновыводитель</p>
+              <p class="cat-card__desc">Пасты, пятновыводитель и сода&nbsp;— школа той самой пасты «Вихрь».</p>
+              <img class="cat-card__img" src="assets/img/opt/astel_pasta.png" alt="Универсальная чистящая паста ASTEL" width="1100" height="1200" loading="lazy" decoding="async">
+            </a>
+            <a class="cat-card" href="#zayavka" aria-label="Мыло, 9 SKU — рассчитать поставку">
+              <span class="cat-card__sku" aria-hidden="true">9</span>
+              <h3 class="cat-card__name">Мыло</h3>
+              <p class="cat-card__chip">жидкое мыло</p>
+              <p class="cat-card__desc">Жидкое мыло для рук BIOX и BRAVO&nbsp;— от&nbsp;лимона до&nbsp;зелёного яблока.</p>
+              <span class="cat-card__round"><img class="cat-card__img cat-card__img--round" src="assets/img/brands/img_19742.jpg" alt="Жидкое мыло BIOX, бутыль 5 л" width="827" height="1100" loading="lazy" decoding="async"></span>
+            </a>
+          </div>
+
+          <!-- Витрина новинок ASTEL -->
+          <div class="showcase">
+            <div class="showcase__head">
+              <div>
+                <p class="overline">Новинки</p>
+                <h3 class="showcase__title" data-reveal>ASTEL: свежая <span class="nowrap">премиум-линейка</span></h3>
+              </div>
+              <div class="showcase__nav">
+                <button class="showcase__arrow" id="showcasePrev" type="button" aria-label="Прокрутить витрину назад"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="showcase__arrow" id="showcaseNext" type="button" aria-label="Прокрутить витрину вперёд"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </div>
+            <p class="showcase__text" data-reveal>Кондиционеры <span class="nowrap">«Магия тропиков»</span>, <span class="nowrap">«Магия утра»</span>, <span class="nowrap">«Магия цветов»</span> и&nbsp;<span class="nowrap">«Магия моря»</span>, гель Color Expert, детский порошок Kid’s, универсальная паста и&nbsp;пятновыводитель. Уже на линиях&nbsp;— поставьте на полку первыми.</p>
+            <ul class="showcase__row" id="showcaseRow" role="list">
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/opt/magia_tropicov.webp" alt="Кондиционер для белья ASTEL «Магия тропиков»" width="900" height="1036" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>«Магия тропиков»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+              </li>
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/opt/magia_utra.webp" alt="Кондиционер для белья ASTEL «Магия утра»" width="893" height="1034" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>«Магия утра»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+              </li>
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/opt/magia_cvetov.webp" alt="Кондиционер для белья ASTEL «Магия цветов»" width="900" height="1032" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>«Магия цветов»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+              </li>
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/opt/magia-morya.webp" alt="Кондиционер для белья ASTEL «Магия моря»" width="897" height="1004" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>«Магия моря»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+              </li>
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/opt/Color_Expert.jpeg" alt="Гель для стирки ASTEL Color Expert" width="1411" height="1600" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Color Expert</b>гель для стирки, 5&nbsp;л</p>
+              </li>
+            </ul>
+            <a class="link-arrow" href="#zayavka">Запросить прайс ASTEL<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+
+          <!-- Витрина линейки MOYET -->
+          <div class="showcase showcase--moyet" id="moyet">
+            <div class="showcase__head">
+              <div>
+                <p class="overline">Линейка MOYET</p>
+                <h3 class="showcase__title" data-reveal>MOYET Professional: гели для стирки</h3>
+              </div>
+              <div class="showcase__nav">
+                <button class="showcase__arrow" id="moyetPrev" type="button" aria-label="Прокрутить витрину назад"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="showcase__arrow" id="moyetNext" type="button" aria-label="Прокрутить витрину вперёд"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </div>
+            <p class="showcase__text" data-reveal>Color&nbsp;— для цветного белья, Universal&nbsp;— для всего остального. Гипоаллергенная густая формула, полностью выполаскивается. Форматы под задачу&nbsp;— 2, 3 и&nbsp;5&nbsp;литров.</p>
+            <ul class="showcase__row" id="moyetRow" role="list">
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-universal-3l.jpg" alt="Гель для стирки MOYET Universal, 3 литра" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Universal</b>гель для стирки, 3&nbsp;л · 100 стирок</p>
+              </li>
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-color-3l.jpg" alt="Гель для стирки MOYET Color, 3 литра" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Color</b>гель для стирки, 3&nbsp;л · 100 стирок</p>
+              </li>
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-universal-5l.jpg" alt="Гель для стирки MOYET Universal, 5 литров" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Universal</b>гель для стирки, 5&nbsp;л · 167 стирок</p>
+              </li>
+              <li class="showcase__card">
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-color-5l.jpg" alt="Гель для стирки MOYET Color, 5 литров" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Color</b>гель для стирки, 5&nbsp;л · 167 стирок</p>
+              </li>
+            </ul>
+            <a class="link-arrow" href="#zayavka">Запросить прайс MOYET<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. БРЕНДЫ ============ -->
+      <section class="section zone-light section--alt" id="brendy" aria-labelledby="brandTitle">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="overline">Бренды</p>
+              <h2 class="section-title" id="brandTitle" data-reveal>Шесть брендов. Один завод.</h2>
+            </div>
+            <p class="section-lead" data-reveal>Портфель закрывает всю полку&nbsp;— от&nbsp;премиума до&nbsp;народной классики.</p>
+          </div>
+
+          <div class="brand-grid" data-reveal-group="cards">
+            <article class="brand-card brand-card--featured">
+              <img class="brand-card__cover" src="assets/img/opt/magia_cvetov.webp" alt="Кондиционер для белья ASTEL «Магия цветов», канистра 5 л" width="900" height="1032" loading="lazy" decoding="async">
+              <div class="brand-card__overlay">
+                <p class="brand-card__seg brand-card__seg--lime">премиум</p>
+                <h3 class="brand-card__name">ASTEL</h3>
+                <p class="brand-card__line">Флагманский премиум: кондиционеры серии «Магия», гель Color Expert, детский Kid’s.</p>
+              </div>
+            </article>
+            <article class="brand-card">
+              <p class="brand-card__seg">гели</p>
+              <h3 class="brand-card__name">MOYET</h3>
+              <p class="brand-card__line">Гели для стирки Color и Universal&nbsp;— современный формат вместо порошка.</p>
+              <img class="brand-card__img" src="assets/img/brands/img_19761.jpg" alt="Гель для стирки MOYET Professional Universal" width="826" height="1100" loading="lazy" decoding="async">
+            </article>
+            <article class="brand-card">
+              <p class="brand-card__seg">на каждый день</p>
+              <h3 class="brand-card__name">BIOX</h3>
+              <p class="brand-card__line">Ежедневная база: порошки-автомат и мыло для рук по честной цене.</p>
+              <img class="brand-card__img" src="assets/img/brands/img_19759.jpg" alt="Стиральный порошок BIOX Automat Color, 6 кг" width="827" height="1100" loading="lazy" decoding="async">
+            </article>
+            <article class="brand-card">
+              <p class="brand-card__seg">мыло</p>
+              <h3 class="brand-card__name">BRAVO</h3>
+              <p class="brand-card__line">Жидкое мыло с сочными ароматами&nbsp;— лимон и зелёное яблоко.</p>
+              <img class="brand-card__img" src="assets/img/brands/img_19746.jpg" alt="Жидкое мыло BRAVO «Лимон», 5 л" width="827" height="1100" loading="lazy" decoding="async">
+            </article>
+            <article class="brand-card">
+              <p class="brand-card__seg">классика</p>
+              <h3 class="brand-card__name">Лотос Волга</h3>
+              <p class="brand-card__line">Народная классика порошков: автомат, универсал, лимон, морская свежесть.</p>
+              <img class="brand-card__img" src="assets/img/brands/img_19770.jpg" alt="Стиральный порошок «Лотос Волга» Универсал" width="826" height="1100" loading="lazy" decoding="async">
+            </article>
+            <article class="brand-card">
+              <p class="brand-card__seg">детская</p>
+              <h3 class="brand-card__name">Спелёнок</h3>
+              <p class="brand-card__line">Бренд одной задачи&nbsp;— бережная стирка детских вещей.</p>
+              <img class="brand-card__img" src="assets/img/brands/img_19797.jpg" alt="Детский гипоаллергенный стиральный порошок «Спелёнок»" width="827" height="1100" loading="lazy" decoding="async">
+            </article>
+          </div>
+
+          <p class="brand-extra" data-reveal>А ещё: OKS для посуды, «Волгон» от накипи, паста «Южная пальмира» и&nbsp;кальцинированная сода.</p>
+
+          <!-- Легенда «Вихрь» — тёмный остров -->
+          <aside class="legend zone-dark" id="legenda" aria-label="История завода">
+            <!-- «Вихревой» мотив: концентрические дуги, медленное вращение (CSS) -->
+            <svg class="legend__swirl" viewBox="0 0 400 400" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-linecap="round">
+                <path d="M200 40 a160 160 0 1 1 -113 47" stroke-width="2"/>
+                <path d="M200 310 a110 110 0 1 1 78 -32" stroke-width="1.5"/>
+                <path d="M200 140 a60 60 0 1 1 -42 18" stroke-width="1.5"/>
+              </g>
+            </svg>
+            <span class="legend__year" aria-hidden="true">1970</span>
+            <div class="legend__body" data-reveal-group>
+              <p class="legend__kicker"><span class="overline overline--dark">Легенда с&nbsp;1970-х</span><span class="legend__badge"><b>50+</b> лет на линиях</span></p>
+              <p class="legend__text">Паста <span class="legend-mark">«Вихрь»</span> сходит с&nbsp;волжских линий с&nbsp;1970-х&nbsp;— ею отстирывали спецовки ещё на советских заводах, и&nbsp;она до&nbsp;сих пор в&nbsp;каталоге. ВБХ&nbsp;— правопреемник Волгоградского завода бытовой химии: вместе с&nbsp;цехами нам досталась школа технологов и&nbsp;рецептуры легенд&nbsp;— <span class="legend-mark">«Санокса»</span>, <span class="legend-mark">«Блеска»</span>, <span class="legend-mark">«Минутки»</span>. Полвека этой практики&nbsp;— в&nbsp;каждой сегодняшней формуле.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 6. ПРОИЗВОДСТВО ============ -->
+      <section class="section zone-light" id="proizvodstvo" aria-labelledby="prodTitle">
+        <img class="bubbles-tex bubbles-tex--left" src="assets/img/opt/tpl25_2177.webp" alt="" width="1587" height="1562" loading="lazy" decoding="async" aria-hidden="true">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="overline">Производство</p>
+              <h2 class="section-title" id="prodTitle" data-reveal>Сделано в&nbsp;Волжском</h2>
+            </div>
+            <p class="section-lead" data-reveal>25&nbsp;500&nbsp;м² производства и&nbsp;складов, собственная лаборатория, 50+ человек в&nbsp;цехах.</p>
+          </div>
+        </div>
+
+        <div class="collage-wrap">
+          <div class="collage" data-reveal-group="cards">
+            <figure class="collage__item collage__item--big">
+              <img src="assets/img/opt/69dd7a9f4c660910799092.webp" alt="Фасад завода ВБХ с вывеской «Волгоградбытхим»" width="1280" height="960" loading="lazy" decoding="async">
+              <figcaption class="caption-chip">Волжский, ул.&nbsp;Горького, 98-В</figcaption>
+            </figure>
+            <figure class="collage__item">
+              <img src="assets/img/opt/6a57ee87bbe30704740674.jpg" alt="Линия фасовки паст на заводе ВБХ в Волжском" width="1600" height="1200" loading="lazy" decoding="async">
+              <figcaption class="caption-chip">Линия фасовки паст</figcaption>
+            </figure>
+            <figure class="collage__item">
+              <img src="assets/img/opt/6a57ee8947cf5868220992.jpg" alt="Цех розлива завода ВБХ в Волжском" width="1600" height="1200" loading="lazy" decoding="async">
+              <figcaption class="caption-chip">Цех розлива</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="container">
+          <ul class="fact-row" role="list" data-reveal-group>
+            <li class="fact">
+              <svg class="icon fact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>
+              <p>Технологи ведут каждую рецептуру&nbsp;— от&nbsp;пробирки до&nbsp;промышленной линии.</p>
+            </li>
+            <li class="fact">
+              <svg class="icon fact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+              <p>Лаборатория проверяет каждую партию до&nbsp;отгрузки.</p>
+            </li>
+            <li class="fact">
+              <svg class="icon fact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <p>60&nbsp;тонн готовой продукции в&nbsp;день. Запас мощности&nbsp;— до&nbsp;240.</p>
+            </li>
+            <li class="fact">
+              <svg class="icon fact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <p>Входной контроль сырья: в&nbsp;цех попадает только то, что прошло лабораторию.</p>
+            </li>
+          </ul>
+          <p class="cert-line"><button class="link-arrow link-arrow--btn" id="certOpenBtn" type="button">Сертификаты соответствия<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></p>
+        </div>
+      </section>
+
+      <!-- ============ 7. СТМ ============ -->
+      <section class="section stm" id="stm" aria-labelledby="stmTitle">
+        <div class="container">
+          <div class="stm__head">
+            <p class="overline">СТМ / private label</p>
+            <h2 class="section-title stm__title" id="stmTitle" data-reveal>Ваш бренд. Наш завод.</h2>
+            <p class="section-lead stm__lead" data-reveal>Выпустим бытовую химию под вашей маркой: рецептура, образцы, упаковка, документы и&nbsp;производство&nbsp;— на нашей стороне. Вы получаете готовый продукт на полку.</p>
+          </div>
+
+          <ol class="steps" role="list">
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">01</span>
+              <h3 class="step__name">Заявка и&nbsp;расчёт</h3>
+              <p class="step__text">Обсуждаем продукт, объёмы и&nbsp;упаковку&nbsp;— присылаем расчёт себестоимости.</p>
+            </li>
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">02</span>
+              <h3 class="step__name">Рецептура и&nbsp;образцы</h3>
+              <p class="step__text">Технологи подбирают формулу, вы утверждаете образцы из нашей лаборатории.</p>
+            </li>
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">03</span>
+              <h3 class="step__name">Упаковка и&nbsp;документы</h3>
+              <p class="step__text">Помогаем с&nbsp;этикеткой и&nbsp;оформляем полный пакет документов на продукт.</p>
+            </li>
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">04</span>
+              <h3 class="step__name">Производство и&nbsp;доставка</h3>
+              <p class="step__text">Запускаем партию на линии и&nbsp;привозим своим транспортом, куда скажете.</p>
+            </li>
+          </ol>
+
+          <div class="cta-panel zone-dark" data-reveal>
+            <p class="cta-panel__text">Посчитаем себестоимость вашей линейки</p>
+            <a class="btn btn--primary cta-panel__btn" href="#zayavka">Запустить свою марку</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 8. ЛОГИСТИКА ============ -->
+      <section class="section zone-light section--alt" id="dostavka" aria-labelledby="logiTitle">
+        <div class="container">
+          <div class="logi">
+            <div class="logi__info">
+              <p class="overline">Доставка</p>
+              <h2 class="section-title" id="logiTitle" data-reveal><span class="nb-lg">Свой транспорт.</span> <span class="nb-lg">Свои сроки.</span></h2>
+              <p class="section-lead" data-reveal>Не зависим от транспортных компаний&nbsp;— возим сами.</p>
+            </div>
+
+            <div class="logi__map" id="logiMap" role="img" aria-label="Схема доставки: собственные маршруты из Волжского в города России — Санкт-Петербург, Москву, Казань, Екатеринбург, Новосибирск, Владивосток. До 5 дней в любой город России" data-reveal>
+              <svg viewBox="30 28 640 292" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="dotgrid" width="13" height="13" patternUnits="userSpaceOnUse">
+                    <circle cx="2.2" cy="2.2" r="2.5" fill="rgba(70,96,111,0.42)"/>
+                  </pattern>
+                  <mask id="rf-mask">
+                    <path fill="#fff" d="M60 190
+                      C 42 172, 48 138, 80 128
+                      C 96 108, 122 98, 137 114
+                      C 152 126, 166 118, 176 99
+                      C 190 74, 222 68, 236 90
+                      C 252 106, 272 94, 286 74
+                      C 306 54, 342 50, 361 71
+                      C 381 89, 411 79, 431 60
+                      C 456 42, 492 45, 511 66
+                      C 531 83, 561 74, 581 60
+                      C 611 49, 641 60, 646 86
+                      C 649 106, 631 116, 611 112
+                      C 632 126, 645 152, 634 172
+                      C 646 196, 640 224, 622 232
+                      C 610 236, 600 226, 602 210
+                      C 604 196, 610 184, 604 168
+                      C 598 150, 584 142, 566 148
+                      C 546 156, 530 172, 508 196
+                      C 496 210, 482 218, 466 212
+                      C 442 204, 402 214, 362 226
+                      C 328 236, 300 246, 274 252
+                      C 250 258, 226 250, 206 258
+                      C 184 266, 168 280, 152 292
+                      C 142 300, 134 310, 122 306
+                      C 108 302, 100 288, 88 278
+                      C 74 266, 66 250, 64 228
+                      C 62 214, 64 200, 60 190 Z"/>
+                  </mask>
+                </defs>
+                <rect x="30" y="28" width="640" height="292" fill="url(#dotgrid)" mask="url(#rf-mask)"/>
+                <g class="map-arcs">
+                  <path class="map-arc" d="M150 272 Q 120 230 112 208" pathLength="1"/>
+                  <path class="map-arc" d="M150 272 Q 110 200 98 162" pathLength="1"/>
+                  <path class="map-arc" d="M150 272 Q 170 230 182 216" pathLength="1"/>
+                  <path class="map-arc" d="M150 272 Q 200 220 234 206" pathLength="1"/>
+                  <path class="map-arc" d="M150 272 Q 240 260 302 240" pathLength="1"/>
+                  <path class="map-arc" d="M150 272 Q 340 320 496 208" pathLength="1"/>
+                </g>
+                <g class="map-cities">
+                  <g class="map-city map-city--origin" transform="translate(150 272)"><circle class="map-dot" r="5"/><circle class="map-pulse" r="5"/><text x="10" y="18">Волжский</text></g>
+                  <g class="map-city map-city--key" transform="translate(112 208)"><circle class="map-dot" r="4"/><circle class="map-pulse" r="4"/><text x="-8" y="-8" text-anchor="end">Москва</text></g>
+                  <g class="map-city" transform="translate(98 162)"><circle class="map-dot" r="4"/><circle class="map-pulse" r="4"/><text x="8" y="-8">Санкт-Петербург</text></g>
+                  <g class="map-city" transform="translate(182 216)"><circle class="map-dot" r="4"/><circle class="map-pulse" r="4"/><text x="2" y="-10">Казань</text></g>
+                  <g class="map-city" transform="translate(234 206)"><circle class="map-dot" r="4"/><circle class="map-pulse" r="4"/><text x="8" y="-8">Екатеринбург</text></g>
+                  <g class="map-city map-city--key" transform="translate(302 240)"><circle class="map-dot" r="4"/><circle class="map-pulse" r="4"/><text x="8" y="-10">Новосибирск</text></g>
+                  <g class="map-city map-city--key" transform="translate(496 208)"><circle class="map-dot" r="4"/><circle class="map-pulse" r="4"/><text x="6" y="20">Владивосток</text></g>
+                </g>
+              </svg>
+              <p class="logi__metric" aria-hidden="true">
+                <span class="logi__metric-num">до&nbsp;5&nbsp;дней</span>
+                <span class="logi__metric-cap">в&nbsp;любой город России</span>
+              </p>
+              <p class="logi__note">Отгрузка со склада&nbsp;— в&nbsp;течение 1&nbsp;часа с&nbsp;момента заявки</p>
+            </div>
+
+            <ul class="logi__facts" role="list" data-reveal-group="cards">
+              <li class="logi-card">
+                <span class="logi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+                <p><b>6 фур DAF по&nbsp;20&nbsp;т</b>&nbsp;— собственный автопарк под ваши объёмы.</p>
+              </li>
+              <li class="logi-card">
+                <span class="logi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
+                <p><b>До&nbsp;5&nbsp;дней</b>&nbsp;— доставка в&nbsp;любой город России.</p>
+              </li>
+              <li class="logi-card">
+                <span class="logi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>
+                <p><b>1&nbsp;час</b>&nbsp;— от вашей заявки до&nbsp;отгрузки со склада.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 9. ОТЗЫВЫ ============ -->
+      <section class="section zone-light" id="otzyvy" aria-labelledby="revTitle">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__main">
+              <p class="overline">Отзывы</p>
+              <h2 class="section-title" id="revTitle" data-reveal>«Магнит» и&nbsp;«Лента» подтверждают</h2>
+            </div>
+            <p class="section-lead" data-reveal>Поставляем федеральным сетям&nbsp;— и&nbsp;они возвращаются за следующими партиями.</p>
+          </div>
+
+          <div class="reviews" data-reveal-group="cards">
+            <article class="quote-card">
+              <p class="quote-card__brand">ПАО «Магнит»</p>
+              <blockquote class="quote-card__quote">
+                <p>«Благодарим АО „Волгоградская бытовая химия“ за многолетнее сотрудничество. Поставки приходят точно в&nbsp;срок и&nbsp;в&nbsp;полном объёме, качество продукции стабильно от партии к&nbsp;партии, документы&nbsp;— без замечаний. Рекомендуем ВБХ как надёжного поставщика».</p>
+              </blockquote>
+              <footer class="quote-card__author">
+                <b>Красов Игорь Петрович</b>
+                <span>директор филиала ПАО «Магнит»</span>
+              </footer>
+            </article>
+            <article class="quote-card">
+              <p class="quote-card__brand">ООО «Лента»</p>
+              <blockquote class="quote-card__quote">
+                <p>«Работаем с&nbsp;ВБХ на постоянной основе. Заявки выполняются оперативно, продукция соответствует заявленным характеристикам, нареканий по качеству нет. Отдельно отмечаем скорость реакции отдела продаж на наши запросы».</p>
+              </blockquote>
+              <footer class="quote-card__author">
+                <b>Буторин Максим Игоревич</b>
+                <span>директор филиала ООО «Лента»</span>
+              </footer>
+            </article>
+          </div>
+
+          <ul class="net-badges" role="list" aria-label="Сети, с которыми работаем">
+            <li class="net-badge">Магнит</li>
+            <li class="net-badge">Лента</li>
+            <li class="net-badge">Wildberries</li>
+            <li class="net-badge">Ozon</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 10. ГДЕ КУПИТЬ В РОЗНИЦУ ============ -->
+      <section class="section retail zone-light section--alt" id="roznica" aria-labelledby="retailTitle">
+        <div class="container retail__inner">
+          <h2 class="retail__title" id="retailTitle" data-reveal>Проверьте продукт сами</h2>
+          <p class="retail__text" data-reveal>Вся линейка уже в&nbsp;рознице&nbsp;— закажите пару позиций на маркетплейсе и&nbsp;оцените качество до&nbsp;разговора с&nbsp;менеджером.</p>
+          <div class="retail__btns" data-reveal-group>
+            <!-- TODO: подставить прямые ссылки на магазины продавца на WB и Ozon -->
+            <a class="btn btn--ghost btn--retail" href="https://www.wildberries.ru" target="_blank" rel="noopener">Смотреть на Wildberries<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="btn btn--ghost btn--retail" href="https://www.ozon.ru" target="_blank" rel="noopener">Смотреть на Ozon<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11. FAQ ============ -->
+      <section class="section zone-light faq" id="faq" aria-labelledby="faqTitle">
+        <div class="container faq__grid">
+          <div class="faq__left">
+            <p class="overline">FAQ</p>
+            <h2 class="section-title" id="faqTitle" data-reveal>Вопросы перед поставкой</h2>
+          </div>
+          <div class="accordion" id="faqAccordion">
+            <div class="acc-item">
+              <h3 class="acc-heading"><button class="acc-btn" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">Какой минимальный объём заказа?<span class="acc-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3>
+              <div class="acc-panel" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="acc-panel__inner"><p>Зависит от ассортимента и&nbsp;упаковки: собираем и&nbsp;сборные партии, и&nbsp;фуры по&nbsp;20&nbsp;тонн. Оставьте заявку&nbsp;— менеджер посчитает условия под ваш формат.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <h3 class="acc-heading"><button class="acc-btn" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Выпускаете продукцию под маркой заказчика?<span class="acc-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3>
+              <div class="acc-panel" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="acc-panel__inner"><p>Да, СТМ&nbsp;— одно из основных направлений. Рецептура, образцы, упаковка, документы и&nbsp;производство&nbsp;— на нашей стороне; проект от заявки до&nbsp;первой партии ведёт технолог.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <h3 class="acc-heading"><button class="acc-btn" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">Как быстро приедет заказ?<span class="acc-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3>
+              <div class="acc-panel" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="acc-panel__inner"><p>Отгружаем со склада в&nbsp;течение 1&nbsp;часа после заявки. Везём собственными фурами&nbsp;— до&nbsp;5&nbsp;дней в&nbsp;любой город России.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <h3 class="acc-heading"><button class="acc-btn" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">Какие документы вы передаёте с продукцией?<span class="acc-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3>
+              <div class="acc-panel" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="acc-panel__inner"><p>Полный пакет: сертификаты и&nbsp;декларации соответствия, паспорта качества&nbsp;— с&nbsp;каждой партией.</p></div></div>
+            </div>
+            <div class="acc-item">
+              <h3 class="acc-heading"><button class="acc-btn" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">Можно ли купить вашу продукцию в розницу?<span class="acc-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3>
+              <div class="acc-panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="acc-panel__inner"><p>С&nbsp;завода&nbsp;— только опт. В&nbsp;розницу продукция ВБХ есть на Wildberries и&nbsp;Ozon&nbsp;— там же удобно заказать образцы на пробу.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.light-shell -->
+
+    <!-- ============ 12. ФИНАЛЬНЫЙ CTA (тёмный) ============ -->
+    <section class="final zone-dark" id="zayavka" aria-labelledby="finalTitle">
+      <div class="final__glow" aria-hidden="true"><i></i><i></i></div>
+      <div class="container">
+        <h2 class="final__title" id="finalTitle" data-reveal>Посчитаем вашу поставку</h2>
+        <p class="final__sub" data-reveal>Оставьте контакты&nbsp;— менеджер перезвонит с&nbsp;8:00 до&nbsp;17:00, уточнит задачу и&nbsp;пришлёт расчёт. Или позвоните сами: <a class="final__sub-phone" href="tel:+78443310204"><span class="nowrap">+7 (8443) 31-02-04</span></a>&nbsp;— звонок бесплатный.</p>
+
+        <div class="final__grid">
+          <form class="form" id="leadForm" novalidate autocomplete="on">
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="f-name">Имя</label>
+                <input class="input" id="f-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required aria-describedby="err-name">
+                <p class="field__error" id="err-name" hidden>Напишите, как вас зовут</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-phone">Телефон</label>
+                <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required aria-describedby="err-phone">
+                <p class="field__error" id="err-phone" hidden>Проверьте номер&nbsp;— в&nbsp;нём должно быть 11 цифр</p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-email">E-mail <span class="field__hint">Сюда пришлём расчёт</span></label>
+              <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="err-email">
+              <p class="field__error" id="err-email" hidden>Похоже, в адресе опечатка</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-comment">Комментарий</label>
+              <textarea class="input input--area" id="f-comment" name="comment" rows="3" placeholder="Что интересует: опт, СТМ, ассортимент, объёмы"></textarea>
+            </div>
+
+            <!-- honeypot: люди это поле не видят и не заполняют -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="f-company">Компания</label>
+              <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field field--consent">
+              <label class="checkbox">
+                <input class="checkbox__input" id="f-consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+                <span class="checkbox__box" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span class="checkbox__label">Соглашаюсь на обработку персональных данных (<a class="checkbox__link" href="#">политика конфиденциальности</a>)</span><!-- TODO: ссылка на документ политики от заказчика -->
+              </label>
+              <p class="field__error" id="err-consent" hidden>Без согласия не сможем принять заявку</p>
+            </div>
+
+            <button class="btn btn--primary form__submit" type="submit">Получить расчёт</button>
+          </form>
+
+          <!-- Состояние успеха -->
+          <div class="success" id="formSuccess" hidden>
+            <div class="success__mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h3 class="success__title" tabindex="-1" id="successTitle">Заявка у нас</h3>
+            <p class="success__text">Менеджер перезвонит в&nbsp;рабочее время&nbsp;— с&nbsp;8:00 до&nbsp;17:00. Если срочно: <a href="tel:+78443310204"><span class="nowrap">+7 (8443) 31-02-04</span></a>, звонок по России бесплатный.</p>
+          </div>
+
+          <aside class="contacts" aria-label="Контакты">
+            <ul class="contacts__list" role="list">
+              <li class="contacts__item">
+                <span class="contacts__label">Адрес</span>
+                <p>г.&nbsp;Волжский, ул.&nbsp;Горького, 98-В</p>
+              </li>
+              <li class="contacts__item">
+                <span class="contacts__label">Телефон</span>
+                <a class="contacts__phone" href="tel:+78443310204"><span class="nowrap">+7 (8443) 31-02-04</span></a>
+                <p class="contacts__small">Звонок бесплатный</p>
+              </li>
+              <li class="contacts__item">
+                <span class="contacts__label">Часы работы</span>
+                <p>пн–пт 08:00–17:00</p>
+              </li>
+              <li class="contacts__item">
+                <span class="contacts__label">E-mail</span>
+                <a class="contacts__mail" href="mailto:sale@vbhim.ru">sale@vbhim.ru</a>
+              </li>
+            </ul>
+            <!-- TODO: вернуть, когда заказчик даст ссылки на соцсети
+            <ul class="socials" role="list">
+              <li><a class="social" href="#" aria-label="ВБХ во ВКонтакте"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c.6 6 4.4 10 10.4 10h.9v-3.6c2 .2 3.4 1.6 4 3.6H21c-.7-2.6-2.3-4.2-4.1-5 1.8-1 3.3-2.9 3.7-5h-2.5c-.6 2-2.3 3.7-4 3.9V7h-2.6v6C9.7 12.5 7.6 10 7 7H3z"/></svg></a></li>
+              <li><a class="social" href="#" aria-label="ВБХ в Telegram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></a></li>
+              <li><a class="social" href="#" aria-label="Написать в WhatsApp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.7 9.2c.2-.7 1-.7 1.3-.1l.6 1.2c.1.3.1.6-.1.8l-.6.7c.6 1.2 1.5 2.1 2.7 2.7l.7-.6c.2-.2.5-.2.8-.1l1.2.6c.6.3.6 1.1-.1 1.3-.8.3-1.7.3-2.5 0-1.9-.7-3.4-2.2-4.1-4.1-.3-.8-.3-1.7.1-2.4z"/></svg></a></li>
+            </ul>
+            -->
+
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__about">
+        <svg class="logo__svg footer__logo" width="117" height="40" aria-hidden="true"><use href="#logo-vbh"/></svg>
+        <p>АО «Волгоградская бытовая химия»&nbsp;— завод полного цикла в&nbsp;Волжском. Правопреемник Волгоградского завода бытовой химии, работаем с&nbsp;1999 года.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Разделы страницы (футер)">
+        <a href="#produkciya">Продукция</a>
+        <a href="#brendy">Бренды</a>
+        <a href="#proizvodstvo">Производство</a>
+        <a href="#stm">СТМ</a>
+        <a href="#dostavka">Доставка</a>
+        <a href="#otzyvy">Отзывы</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="footer__contacts">
+        <p>г.&nbsp;Волжский, ул.&nbsp;Горького, 98-В</p>
+        <p><a href="tel:+78443310204"><span class="nowrap">+7 (8443) 31-02-04</span></a> (звонок бесплатный)</p>
+        <p>пн–пт 08:00–17:00</p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 1999–2026 АО «Волгоградская бытовая химия»</p>
+    </div>
+  </footer>
+
+  <!-- Лайтбокс сертификатов -->
+  <dialog class="lightbox" id="certLightbox" aria-label="Сертификаты соответствия">
+    <div class="lightbox__frame">
+      <img class="lightbox__img" id="certImage" src="" alt="Сертификат соответствия на продукцию ВБХ" width="1126" height="1600">
+      <p class="lightbox__counter" id="certCounter" aria-live="polite">1 / 7</p>
+      <button class="lightbox__btn lightbox__btn--prev" id="certPrev" type="button" aria-label="Предыдущий сертификат"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="lightbox__btn lightbox__btn--next" id="certNext" type="button" aria-label="Следующий сертификат"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="lightbox__btn lightbox__btn--close" id="certClose" type="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </dialog>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
