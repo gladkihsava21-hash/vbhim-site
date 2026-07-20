@@ -22,7 +22,7 @@ img { max-width: 100%; height: auto; border: 0; }
 main { display: block; }
 .container, .container-wide { max-width: 1200px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
 .hero, .final, .legend { background: #04101F; color: #E9F2F7; }
-.hero a, .final a { color: #2FD9CE; }
+.hero a:not(.btn), .final a:not(.btn) { color: #2FD9CE; }
 .btn {
   display: inline-block;
   padding: 12px 20px;
@@ -946,6 +946,21 @@ body.menu-open .header .logo__svg { color: var(--aqua); --logo-cutout: var(--ink
   fill: var(--text-dim); stroke: none;
 }
 .map-city--origin text { font-weight: 600; fill: var(--text-ink); }
+.map-city--s text { font-size: 17px; }
+.logi__legend {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+.logi__legend::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--aqua);
+  margin-right: 8px;
+  vertical-align: baseline;
+}
 
 /* Строка-факт под картой — только desktop, уравновешивает колонки */
 .logi__note { display: none; }

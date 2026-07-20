@@ -656,9 +656,10 @@
         (function schedule(delay) {
           timers[i] = gsap.delayedCall(delay, function () {
             runSpark(i);
-            schedule(2.4 + (i % 3) * 0.7 + Math.random() * 0.8);
+            /* дуг стало 17 — период длиннее, чтобы спарки не летели роем */
+            schedule(6 + (i % 5) * 1.2 + Math.random() * 1.5);
           });
-        })(0.25 + i * 0.5);
+        })(0.3 + i * 0.7);
       });
       if (originPulse) {
         heartbeat = gsap.fromTo(originPulse, { opacity: 0.7, scale: 1 }, {
