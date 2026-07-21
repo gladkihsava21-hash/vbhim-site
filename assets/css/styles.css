@@ -871,8 +871,9 @@ body.menu-open .header .logo__svg { color: var(--aqua); --logo-cutout: var(--ink
 .cta-panel__btn { box-shadow: var(--glow-aqua); position: relative; z-index: 6; }
 
 /* ---------- ЛОГИСТИКА ---------- */
-/* Карта — главная: мобайл — во всю ширину под текстом, карточки ниже;
-   ≥1024 — карта ~58% ширины, текст и карточки слева */
+/* Карта — главная: мобайл — во всю ширину под текстом, врезка юга под ней,
+   карточки ниже; ≥1024 — блок карты на всю ширину секции: главная карта +
+   врезка юга в одном ряду, инфо сверху, карточки фактов рядом из трёх снизу */
 .logi {
   display: grid; gap: var(--s-6);
   grid-template-areas: "info" "map" "facts";
@@ -880,6 +881,17 @@ body.menu-open .header .logo__svg { color: var(--aqua); --logo-cutout: var(--ink
 .logi__info { grid-area: info; }
 .logi__map { grid-area: map; position: relative; }
 .logi__map svg { width: 100%; height: auto; display: block; }
+.logi__duo { display: grid; gap: var(--s-4); }
+.logi__main { position: relative; min-width: 0; }
+
+/* Врезка-лупа юга: карточка на surface, внутри тот же dotgrid-паттерн */
+.logi__inset {
+  position: relative; min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--s-4);
+}
 
 .logi__facts { grid-area: facts; display: grid; gap: var(--s-4); }
 .logi-card {
@@ -944,46 +956,80 @@ body.menu-open .header .logo__svg { color: var(--aqua); --logo-cutout: var(--ink
 .map-city text {
   font: 500 12px/1 var(--font-body);
   fill: var(--text-dim); stroke: none;
+  /* halo фоном секции: подписи читаемы поверх дот-грида, дуг и рамки юга */
+  paint-order: stroke; stroke: var(--paper-2); stroke-width: 3px; stroke-linejoin: round;
 }
 .map-city--origin text { font-weight: 600; fill: var(--text-ink); }
 .map-city--s text { font-size: 17px; }
-.logi__legend {
-  margin-top: 10px;
-  font-size: 0.8125rem;
-  color: var(--text-dim);
+
+/* Рамка-выноска южного кластера + линия-связка к врезке */
+.map-frame {
+  fill: rgba(47,217,206,0.06);
+  stroke: var(--aqua); stroke-width: 1.2;
+  stroke-dasharray: 5 4;
 }
-.logi__legend::before {
-  content: "";
-  display: inline-block;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--aqua);
-  margin-right: 8px;
-  vertical-align: baseline;
+.map-link {
+  stroke: var(--aqua); stroke-width: 1;
+  stroke-dasharray: 5 4; opacity: 0.75; fill: none;
+}
+
+/* Врезка: статичные мини-дуги (без спарков), точки в стиле карты */
+.inset-arc {
+  stroke: var(--aqua); stroke-width: 1.5; fill: none;
+  stroke-linecap: round; opacity: 0.5;
+}
+.inset-city text {
+  font: 500 14px/1 var(--font-body);
+  fill: var(--text-dim); stroke: var(--surface);
+  paint-order: stroke; stroke-width: 3px; stroke-linejoin: round;
+}
+.inset-city--hub text { font-weight: 600; fill: var(--text-ink); }
+.inset-city--hub .map-dot { fill: var(--accent-deep); }
+.inset-title {
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  fill: var(--text-dim);
 }
 
 /* Строка-факт под картой — только desktop, уравновешивает колонки */
 .logi__note { display: none; }
 
-/* <768: подписи городов нечитаемы в масштабе — оставляем Волжский и 3 якоря
-   крупным кеглем (21px SVG ≈ 11px на экране 375); метрика уходит под карту */
+/* <768: подписи городов главной карты нечитаемы в масштабе — оставляем
+   Волжский и 3 якоря крупным кеглем (21px SVG ≈ 11px на экране 375);
+   метрика уходит под карту. Подписи врезки остаются все: 14px в её
+   viewBox 440 ≈ 11px на экране 375 — тот же кегль, что у якорей */
 @media (max-width: 767px) {
   .map-city text { display: none; }
   .map-city--origin text, .map-city--key text { display: inline; font-size: 21px; }
   .logi__metric { position: static; margin-top: var(--s-3); }
 }
 
+/* <1024: врезка идёт под картой во всю ширину — горизонтальная
+   линия-связка не нужна (связь читается по рамке и заголовку врезки) */
+@media (max-width: 1023px) {
+  .map-link { display: none; }
+}
+
 @media (min-width: 1024px) {
-  .logi {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    grid-template-areas: "info map" "facts map";
-    column-gap: var(--s-8); row-gap: var(--s-6);
-    align-items: start;
+  /* Карта+врезка не помещаются в колонку — блок карты на всю ширину:
+     инфо сверху, дуэт карт в ряд, карточки фактов рядом из трёх снизу */
+  .logi { row-gap: var(--s-7); }
+  .logi__facts { grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
+  .logi__duo { display: flex; align-items: stretch; gap: var(--s-6); }
+  .logi__main { flex: 1 1 0; }
+  .logi__inset {
+    flex: 0 0 38%;
+    display: flex; flex-direction: column; justify-content: center;
   }
-  .logi__map { align-self: center; }
-  .logi__metric { right: 4%; bottom: 5%; }
-  /* H2 «Свой транспорт. / Свои сроки.» — ровно две строки в своей колонке */
-  .logi__info .section-title { font-size: min(var(--fs-h1), 5.4vw - 0.6rem, 3.9rem); }
+  /* мостик связки через флекс-гэп: продолжение линии из главного svg
+     (y=311 в viewBox 28..320 → 96.92% высоты ряда) */
+  .logi__inset::before {
+    content: ""; position: absolute;
+    left: calc(-1 * var(--s-6) - 1px); width: var(--s-6);
+    top: 96.92%; height: 0;
+    border-top: 1px dashed rgba(47, 217, 206, 0.75);
+  }
+  .logi__metric { right: 3%; bottom: 8%; }
   .nb-lg { white-space: nowrap; }
   .logi__note {
     display: block;
