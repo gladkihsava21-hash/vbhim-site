@@ -8,21 +8,25 @@
   <meta name="theme-color" content="#04101F">
 
   <!-- Open Graph. TODO: заменить og:image и добавить og:url на абсолютные URL после привязки домена -->
+  <!-- TODO: после привязки домена добавить <link rel="canonical" href="..."> с абсолютным URL страницы -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="ВБХ — Волгоградская бытовая химия">
   <meta property="og:title" content="Бытовая химия оптом от завода — ВБХ, Волжский | Опт и СТМ">
   <meta property="og:description" content="160+ SKU бытовой химии от производителя: порошки, гели, кондиционеры, мыло. Опт и выпуск под вашей маркой (СТМ). Отгрузка за 1 час, доставка по РФ до 5 дней.">
   <meta property="og:image" content="assets/img/opt/69dd7a9f4c660910799092.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="960">
+  <!-- TODO: подготовить баннер 1200×630 для og -->
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='6' width='9' height='9' rx='2' fill='%232FD9CE'/%3E%3Crect x='11.5' y='3' width='9' height='12' rx='2' fill='%232FD9CE'/%3E%3Crect x='22' y='6' width='9' height='9' rx='2' fill='%232FD9CE'/%3E%3Crect x='1' y='19' width='30' height='4' rx='2' fill='%23C9F53C'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=210722a">
 
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=210722a">
 
   <script>
     /* Флаг входной хореографии hero: ставится до первой отрисовки, чтобы
@@ -36,6 +40,22 @@
       d.classList.add('js-anim');
       setTimeout(function () { d.classList.remove('js-anim'); }, 3000);
     } catch (e) {} })();
+  </script>
+
+  <!-- Структурированные данные: организация. TODO: добавить "url" после привязки домена -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "АО «Волгоградская бытовая химия»",
+    "telephone": "+7 (8443) 31-02-04",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Горького, 98-В",
+      "addressLocality": "Волжский",
+      "addressCountry": "RU"
+    }
+  }
   </script>
 </head>
 <body>
@@ -65,7 +85,8 @@
       <a class="logo" href="#hero" aria-label="ВБХ — Волгоградская бытовая химия. К началу страницы">
         <svg class="logo__svg" width="117" height="40" aria-hidden="true"><use href="#logo-vbh"/></svg>
       </a>
-      <nav class="nav" aria-label="Разделы страницы">
+      <nav class="nav" aria-label="Разделы сайта">
+        <a class="nav__link" href="catalog.html">Каталог</a>
         <a class="nav__link" href="#produkciya">Продукция</a>
         <a class="nav__link" href="#brendy">Бренды</a>
         <a class="nav__link" href="#proizvodstvo">Производство</a>
@@ -88,6 +109,7 @@
   <!-- Полноэкранное мобильное меню -->
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+      <a class="mobile-menu__link" href="catalog.html">Каталог</a>
       <a class="mobile-menu__link" href="#produkciya">Продукция</a>
       <a class="mobile-menu__link" href="#brendy">Бренды</a>
       <a class="mobile-menu__link" href="#proizvodstvo">Производство</a>
@@ -128,16 +150,93 @@
           </ul>
         </div>
 
-        <div class="hero__product" aria-hidden="false">
+        <div class="hero__product">
           <div class="hero__product-glow" aria-hidden="true"></div>
           <img class="hero__product-img" src="assets/img/hero-canister.webp"
                alt="Канистра кондиционера для белья ASTEL «Магия моря», 5 л"
                width="897" height="1004" fetchpriority="high" decoding="async">
+          <!-- Свет солнца с этикетки: одноразовая полноэкранная вспышка во входной
+               хореографии. Контейнер 250vmax с центром в точке солнца — свет доходит
+               до краёв вьюпорта на любом экране (обрезка по .hero { overflow: clip }).
+               Фотореализм без фильтров: каждый «луч» — невидимый rect, залитый
+               вытянутым эллиптическим radialGradient (затухание и вдоль, и поперёк —
+               мягкие края со всех сторон). Разброс ширин/длин — через scale на
+               группах. Слои: гало → широкие конусы → 16 узких пучков → вуаль
+               экспозиции на весь кадр → 2 lens-блика → вспышка -->
+          <svg class="hero__sunrays" viewBox="-100 -100 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="srBeam" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="scale(4.5, 90)">
+                <stop offset="0" stop-color="#FFF9E4" stop-opacity="0.95"/>
+                <stop offset="0.3" stop-color="#FFEFC0" stop-opacity="0.5"/>
+                <stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="srCone" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="scale(14, 95)">
+                <stop offset="0" stop-color="#FFF3CE" stop-opacity="0.5"/>
+                <stop offset="0.4" stop-color="#FFE9A8" stop-opacity="0.2"/>
+                <stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="srHalo">
+                <stop offset="0" stop-color="#FFF6D8" stop-opacity="0.85"/>
+                <stop offset="0.4" stop-color="#FFE9A8" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="srFlash">
+                <stop offset="0" stop-color="#FFFDF2"/>
+                <stop offset="0.5" stop-color="#FFF3C4" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="srVeil">
+                <stop offset="0" stop-color="#FFEDB6"/>
+                <stop offset="0.5" stop-color="#FFEDB6" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#FFEDB6" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="srDot">
+                <stop offset="0" stop-color="#FFE9A8" stop-opacity="0.5"/>
+                <stop offset="0.7" stop-color="#FFE9A8" stop-opacity="0.2"/>
+                <stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="hero__sunrays-all">
+              <circle class="hero__sunrays-halo" r="18" fill="url(#srHalo)"/>
+              <g fill="url(#srCone)">
+                <g transform="rotate(10) scale(1, 0.78)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+                <g transform="rotate(55) scale(0.8, 0.6)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+                <g transform="rotate(92) scale(1.15, 0.72)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+                <g transform="rotate(131) scale(0.75, 0.5)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+                <g transform="rotate(146) scale(1, 0.82)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+                <g transform="rotate(192) scale(0.9, 0.62)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+                <g transform="rotate(237) scale(1.2, 0.85)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+                <g transform="rotate(303) scale(0.95, 0.68)"><rect class="sunray-soft" x="-15" y="-95" width="30" height="95"/></g>
+              </g>
+              <g fill="url(#srBeam)">
+                <g transform="rotate(0) scale(1, 1.02)"><rect class="sunray is-tw" opacity="0.95" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(29) scale(0.7, 0.62)"><rect class="sunray" opacity="0.75" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(45) scale(1.25, 0.98)"><rect class="sunray is-tw" opacity="1" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(71) scale(0.6, 0.5)"><rect class="sunray" opacity="0.7" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(84) scale(0.95, 1.05)"><rect class="sunray is-tw" opacity="0.95" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(113) scale(0.75, 0.66)"><rect class="sunray" opacity="0.8" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(139) scale(1.35, 1)"><rect class="sunray is-tw" opacity="1" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(160) scale(0.55, 0.42)"><rect class="sunray" opacity="0.65" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(181) scale(1.05, 0.95)"><rect class="sunray is-tw" opacity="0.9" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(203) scale(0.65, 0.5)"><rect class="sunray" opacity="0.7" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(223) scale(1.3, 1.06)"><rect class="sunray is-tw" opacity="1" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(248) scale(0.6, 0.45)"><rect class="sunray" opacity="0.65" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(266) scale(1, 1)"><rect class="sunray" opacity="0.9" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(287) scale(0.7, 0.55)"><rect class="sunray" opacity="0.75" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(316) scale(1.2, 1.03)"><rect class="sunray is-tw" opacity="0.95" x="-5" y="-90" width="10" height="90"/></g>
+                <g transform="rotate(338) scale(0.6, 0.48)"><rect class="sunray" opacity="0.7" x="-5" y="-90" width="10" height="90"/></g>
+              </g>
+              <circle class="hero__sunrays-veil" opacity="0" r="98" fill="url(#srVeil)"/>
+              <circle class="hero__sunrays-dot" opacity="0" cx="-16" cy="6" r="1.2" fill="url(#srDot)"/>
+              <circle class="hero__sunrays-dot" opacity="0" cx="-30" cy="11" r="0.7" fill="url(#srDot)"/>
+              <circle class="hero__sunrays-flash" r="11" fill="url(#srFlash)"/>
+            </g>
+          </svg>
         </div>
       </div>
 
       <!-- Marquee брендов -->
-      <div class="marquee" aria-label="Бренды завода">
+      <div class="marquee" role="region" aria-label="Бренды завода">
         <div class="marquee__track" id="marqueeTrack">
           <ul class="marquee__list" role="list">
             <li>ASTEL<svg class="marquee__drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></li>
@@ -194,7 +293,7 @@
 
       <!-- ============ 4. КАТЕГОРИИ ПРОДУКЦИИ ============ -->
       <section class="section zone-light" id="produkciya" aria-labelledby="catTitle">
-        <img class="bubbles-tex bubbles-tex--right" src="assets/img/opt/tpl25_2177.webp" alt="" width="1587" height="1562" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="bubbles-tex bubbles-tex--right" src="assets/img/opt/bubbles-tex-v2.webp" alt="" width="900" height="886" loading="lazy" decoding="async" aria-hidden="true">
         <div class="container">
           <div class="section-head">
             <div class="section-head__main">
@@ -217,14 +316,14 @@
               <h3 class="cat-card__name">Стиральные порошки</h3>
               <p class="cat-card__chip">автомат · концентрат · детский</p>
               <p class="cat-card__desc">Автомат, концентраты и детская линия: Лотос Волга, BIOX, Спелёнок.</p>
-              <img class="cat-card__img" src="assets/img/opt/poroshok1.png" alt="Стиральный порошок производства ВБХ" width="1200" height="1183" loading="lazy" decoding="async">
+              <img class="cat-card__img" src="assets/img/opt/poroshok1-v2.webp" alt="Стиральный порошок производства ВБХ" width="800" height="789" loading="lazy" decoding="async">
             </a>
             <a class="cat-card" href="#zayavka" aria-label="Чистящие средства, 4 SKU — рассчитать поставку">
               <span class="cat-card__sku" aria-hidden="true">4</span>
               <h3 class="cat-card__name">Чистящие средства</h3>
               <p class="cat-card__chip">пасты · сода · пятновыводитель</p>
               <p class="cat-card__desc">Пасты, пятновыводитель и сода&nbsp;— школа той самой пасты «Вихрь».</p>
-              <img class="cat-card__img" src="assets/img/opt/astel_pasta.png" alt="Универсальная чистящая паста ASTEL" width="1100" height="1200" loading="lazy" decoding="async">
+              <img class="cat-card__img" src="assets/img/opt/astel_pasta-v2.webp" alt="Универсальная чистящая паста ASTEL" width="733" height="800" loading="lazy" decoding="async">
             </a>
             <a class="cat-card" href="#zayavka" aria-label="Мыло, 9 SKU — рассчитать поставку">
               <span class="cat-card__sku" aria-hidden="true">9</span>
@@ -247,26 +346,26 @@
                 <button class="showcase__arrow" id="showcaseNext" type="button" aria-label="Прокрутить витрину вперёд"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
               </div>
             </div>
-            <p class="showcase__text" data-reveal>Кондиционеры <span class="nowrap">«Магия тропиков»</span>, <span class="nowrap">«Магия утра»</span>, <span class="nowrap">«Магия цветов»</span> и&nbsp;<span class="nowrap">«Магия моря»</span>, гель Color Expert, детский порошок Kid’s, универсальная паста и&nbsp;пятновыводитель. Уже на линиях&nbsp;— поставьте на полку первыми.</p>
+            <p class="showcase__text" data-reveal>Кондиционеры <span class="nowrap">«Магия тропиков»</span>, <span class="nowrap">«Магия утра»</span>, <span class="nowrap">«Магия цветов»</span> и&nbsp;<span class="nowrap">«Магия моря»</span>, гель Color Expert, детский порошок Kids, универсальная паста и&nbsp;пятновыводитель. Уже на линиях&nbsp;— поставьте на полку первыми.</p>
             <ul class="showcase__row" id="showcaseRow" role="list">
               <li class="showcase__card">
                 <div class="showcase__pic"><img src="assets/img/opt/magia_tropicov.webp" alt="Кондиционер для белья ASTEL «Магия тропиков»" width="900" height="1036" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>«Магия тропиков»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+                <p class="showcase__cap"><b>«Магия тропиков»</b>кондиционер, 5&nbsp;л · 167&nbsp;стирок</p>
               </li>
               <li class="showcase__card">
                 <div class="showcase__pic"><img src="assets/img/opt/magia_utra.webp" alt="Кондиционер для белья ASTEL «Магия утра»" width="893" height="1034" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>«Магия утра»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+                <p class="showcase__cap"><b>«Магия утра»</b>кондиционер, 5&nbsp;л · 167&nbsp;стирок</p>
               </li>
               <li class="showcase__card">
                 <div class="showcase__pic"><img src="assets/img/opt/magia_cvetov.webp" alt="Кондиционер для белья ASTEL «Магия цветов»" width="900" height="1032" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>«Магия цветов»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+                <p class="showcase__cap"><b>«Магия цветов»</b>кондиционер, 5&nbsp;л · 167&nbsp;стирок</p>
               </li>
               <li class="showcase__card">
                 <div class="showcase__pic"><img src="assets/img/opt/magia-morya.webp" alt="Кондиционер для белья ASTEL «Магия моря»" width="897" height="1004" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>«Магия моря»</b>кондиционер, 5&nbsp;л · 167 стирок</p>
+                <p class="showcase__cap"><b>«Магия моря»</b>кондиционер, 5&nbsp;л · 167&nbsp;стирок</p>
               </li>
               <li class="showcase__card">
-                <div class="showcase__pic"><img src="assets/img/opt/Color_Expert.jpeg" alt="Гель для стирки ASTEL Color Expert" width="1411" height="1600" loading="lazy" decoding="async"></div>
+                <div class="showcase__pic"><img src="assets/img/opt/color-expert-v2.webp" alt="Гель для стирки ASTEL Color Expert" width="794" height="900" loading="lazy" decoding="async"></div>
                 <p class="showcase__cap"><b>Color Expert</b>гель для стирки, 5&nbsp;л</p>
               </li>
             </ul>
@@ -288,20 +387,20 @@
             <p class="showcase__text" data-reveal>Color&nbsp;— для цветного белья, Universal&nbsp;— для всего остального. Гипоаллергенная густая формула, полностью выполаскивается. Форматы под задачу&nbsp;— 2, 3 и&nbsp;5&nbsp;литров.</p>
             <ul class="showcase__row" id="moyetRow" role="list">
               <li class="showcase__card">
-                <div class="showcase__pic"><img src="assets/img/moyet/moyet-universal-3l.jpg" alt="Гель для стирки MOYET Universal, 3 литра" width="940" height="1250" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>Universal</b>гель для стирки, 3&nbsp;л · 100 стирок</p>
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-universal-3l-v2.jpg" alt="Гель для стирки MOYET Universal, 3 литра" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Universal</b>гель для стирки, 3&nbsp;л · 100&nbsp;стирок</p>
               </li>
               <li class="showcase__card">
-                <div class="showcase__pic"><img src="assets/img/moyet/moyet-color-2l.jpg" alt="Гель для стирки MOYET Color, 2 литра" width="940" height="1250" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>Color</b>гель для стирки, 2&nbsp;л · 67 стирок</p>
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-color-2l-v2.jpg" alt="Гель для стирки MOYET Color, 2 литра" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Color</b>гель для стирки, 2&nbsp;л · 67&nbsp;стирок</p>
               </li>
               <li class="showcase__card">
-                <div class="showcase__pic"><img src="assets/img/moyet/moyet-universal-5l.jpg" alt="Гель для стирки MOYET Universal, 5 литров" width="940" height="1250" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>Universal</b>гель для стирки, 5&nbsp;л · 167 стирок</p>
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-universal-5l-v2.jpg" alt="Гель для стирки MOYET Universal, 5 литров" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Universal</b>гель для стирки, 5&nbsp;л · 167&nbsp;стирок</p>
               </li>
               <li class="showcase__card">
-                <div class="showcase__pic"><img src="assets/img/moyet/moyet-color-5l.jpg" alt="Гель для стирки MOYET Color, 5 литров" width="940" height="1250" loading="lazy" decoding="async"></div>
-                <p class="showcase__cap"><b>Color</b>гель для стирки, 5&nbsp;л · 167 стирок</p>
+                <div class="showcase__pic"><img src="assets/img/moyet/moyet-color-5l-v2.jpg" alt="Гель для стирки MOYET Color, 5 литров" width="940" height="1250" loading="lazy" decoding="async"></div>
+                <p class="showcase__cap"><b>Color</b>гель для стирки, 5&nbsp;л · 167&nbsp;стирок</p>
               </li>
             </ul>
             <a class="link-arrow" href="#zayavka">Запросить прайс MOYET<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -326,7 +425,7 @@
               <div class="brand-card__overlay">
                 <p class="brand-card__seg brand-card__seg--lime">премиум</p>
                 <h3 class="brand-card__name">ASTEL</h3>
-                <p class="brand-card__line">Флагманский премиум: кондиционеры серии «Магия», гель Color Expert, детский Kid’s.</p>
+                <p class="brand-card__line">Флагманский премиум: кондиционеры серии «Магия», гель Color Expert, детский Kids.</p>
               </div>
             </article>
             <article class="brand-card">
@@ -384,7 +483,7 @@
 
       <!-- ============ 6. ПРОИЗВОДСТВО ============ -->
       <section class="section zone-light" id="proizvodstvo" aria-labelledby="prodTitle">
-        <img class="bubbles-tex bubbles-tex--left" src="assets/img/opt/tpl25_2177.webp" alt="" width="1587" height="1562" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="bubbles-tex bubbles-tex--left" src="assets/img/opt/bubbles-tex-v2.webp" alt="" width="900" height="886" loading="lazy" decoding="async" aria-hidden="true">
         <div class="container">
           <div class="section-head">
             <div class="section-head__main">
@@ -402,14 +501,30 @@
               <figcaption class="caption-chip">Волжский, ул.&nbsp;Горького, 98-В</figcaption>
             </figure>
             <figure class="collage__item">
-              <img src="assets/img/opt/6a57ee87bbe30704740674.jpg" alt="Линия фасовки паст на заводе ВБХ в Волжском" width="1600" height="1200" loading="lazy" decoding="async">
+              <img src="assets/img/opt/collage-pasta-line.webp" alt="Линия фасовки паст на заводе ВБХ в Волжском" width="1200" height="900" loading="lazy" decoding="async">
               <figcaption class="caption-chip">Линия фасовки паст</figcaption>
             </figure>
             <figure class="collage__item">
-              <img src="assets/img/opt/6a57ee8947cf5868220992.jpg" alt="Цех розлива завода ВБХ в Волжском" width="1600" height="1200" loading="lazy" decoding="async">
+              <img src="assets/img/opt/collage-fill-line.webp" alt="Цех розлива завода ВБХ в Волжском" width="1200" height="900" loading="lazy" decoding="async">
               <figcaption class="caption-chip">Цех розлива</figcaption>
             </figure>
           </div>
+        </div>
+
+        <!-- Промо-ролик завода: постер + плеер по клику (видео не грузится до клика) -->
+        <div class="container">
+          <figure class="promo" data-reveal>
+            <div class="promo__frame" id="promoFrame">
+              <img class="promo__poster" src="assets/video/promo-poster.webp"
+                   alt="Кадр промо-ролика: производство ВБХ в Волжском"
+                   width="1280" height="720" loading="lazy" decoding="async">
+              <button class="promo__play" id="promoPlay" type="button" aria-label="Смотреть промо-ролик завода, 45 секунд">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.14-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <span class="promo__badge" aria-hidden="true">45 секунд · со звуком</span>
+            </div>
+            <figcaption class="promo__cap">Завод изнутри: лаборатория, линии фасовки и розлива, отгрузка</figcaption>
+          </figure>
         </div>
 
         <div class="container">
@@ -657,7 +772,7 @@
               </div>
               <div class="net-card__body">
                 <h3 class="net-card__mark">Ашан</h3>
-                <p class="net-card__items">Порошок BIOX, гель Astel, детский Astel Kids, «Волгон», паста «Пальмира», гели MOYET.</p>
+                <p class="net-card__items">Порошок BIOX, гель Astel, детский Astel Kids, «Волгон», паста «Южная пальмира», гели MOYET.</p>
               </div>
             </article>
 
@@ -677,13 +792,13 @@
               </div>
               <div class="net-card__body">
                 <h3 class="net-card__mark">Комус</h3>
-                <p class="net-card__items">Кальцинированная сода, паста «Южная Пальмира», вся линейка «Лотос Волга».</p>
+                <p class="net-card__items">Кальцинированная сода, паста «Южная пальмира», вся линейка «Лотос Волга».</p>
               </div>
             </article>
 
             <article class="net-card">
-              <div class="net-card__pic net-card__pic--word" aria-hidden="true">
-                <span class="net-card__word">Family Ideal</span>
+              <div class="net-card__pic">
+                <img src="assets/img/nets/net-family-ideal-v2.jpg" alt="Стиральные порошки Family Ideal — универсальный и для цветного белья, СТМ для сети «Депо 22»" width="940" height="1250" loading="lazy" decoding="async">
               </div>
               <div class="net-card__body">
                 <h3 class="net-card__mark">Депо&nbsp;22</h3>
@@ -694,11 +809,11 @@
 
             <article class="net-card">
               <div class="net-card__pic">
-                <img src="assets/img/nets/net-palmira.jpg" alt="Чистящая паста «Южная Пальмира» — поставки в «Офис-маг»" width="940" height="1250" loading="lazy" decoding="async">
+                <img src="assets/img/nets/net-palmira.jpg" alt="Чистящая паста «Южная пальмира» — поставки в «Офис-маг»" width="940" height="1250" loading="lazy" decoding="async">
               </div>
               <div class="net-card__body">
                 <h3 class="net-card__mark">Офис-маг</h3>
-                <p class="net-card__items">Чистящая паста «Южная Пальмира».</p>
+                <p class="net-card__items">Чистящая паста «Южная пальмира».</p>
               </div>
             </article>
           </div>
@@ -722,8 +837,6 @@
             <ul class="net-badges" role="list" aria-label="Сети, с которыми подписаны договоры поставки">
               <li class="net-badge">Магнит</li>
               <li class="net-badge">X5 Group</li>
-              <li class="net-badge">Светофор</li>
-              <li class="net-badge">Верный</li>
             </ul>
           </div>
         </div>
@@ -817,8 +930,9 @@
               <label class="checkbox">
                 <input class="checkbox__input" id="f-consent" name="consent" type="checkbox" required aria-describedby="err-consent">
                 <span class="checkbox__box" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span class="checkbox__label">Соглашаюсь на обработку персональных данных (<a class="checkbox__link" href="#">политика конфиденциальности</a>)</span><!-- TODO: ссылка на документ политики от заказчика -->
+                <span class="checkbox__label">Соглашаюсь на обработку персональных данных</span>
               </label>
+              <a class="checkbox__link" href="#">политика конфиденциальности</a><!-- TODO: ссылка на документ политики от заказчика -->
               <p class="field__error" id="err-consent" hidden>Без согласия не сможем принять заявку</p>
             </div>
 
@@ -872,7 +986,8 @@
         <svg class="logo__svg footer__logo" width="117" height="40" aria-hidden="true"><use href="#logo-vbh"/></svg>
         <p>АО «Волгоградская бытовая химия»&nbsp;— завод полного цикла в&nbsp;Волжском. Правопреемник Волгоградского завода бытовой химии, работаем с&nbsp;1999 года.</p>
       </div>
-      <nav class="footer__nav" aria-label="Разделы страницы (футер)">
+      <nav class="footer__nav" aria-label="Разделы сайта (футер)">
+        <a href="catalog.html">Каталог</a>
         <a href="#produkciya">Продукция</a>
         <a href="#brendy">Бренды</a>
         <a href="#proizvodstvo">Производство</a>
@@ -906,6 +1021,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=210722a" defer></script>
 </body>
 </html>
